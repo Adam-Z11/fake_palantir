@@ -1,0 +1,6 @@
+datasets/aerial_images/valid/images/**
+datasets/aerial_images/valid/labels/**
+datasets/aerial_images/train/images/**
+datasets/aerial_images/train/labels/**
+datasets/aerial_images/test/images/**
+datasets/aerial_images/test/labels/**
