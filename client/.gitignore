@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+.svelte-kit/
+build/
+dist/
+
+# Tests
+coverage/
+test-results/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Vite
+vite.config.ts.timestamp-*
+vite.config.js.timestamp-*
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo

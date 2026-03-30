@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;500;600;700;800;900&family=JetBrains+Mono:wght@100;300;400;500;600;700;800&family=Share+Tech+Mono&family=Outfit:wght@400;600;800&display=swap");
+
+@theme {
+  --color-hud-primary: #fbbf24;
+  --color-hud-primary-glow: rgba(251, 191, 36, 0.4);
+  --color-hud-secondary: #ef4444;
+  --color-hud-bg: #020617;
+  --color-hud-bg-inner: rgba(2, 6, 23, 0.9);
+  --color-hud-grid: rgba(251, 191, 36, 0.03);
+  --color-hud-text: #fefce8;
+  --color-hud-hazard: #450a0a;
+
+  --animate-scan: scan 5s linear infinite;
+  --animate-pulse-hud: pulse-hud 2s infinite;
+  --animate-draw-bbox: draw-bbox 0.4s ease-out forwards;
+  --animate-strobe-trail: strobe-trail 1.5s infinite;
+
+  @keyframes scan {
+    0% {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+    10% {
+      opacity: 0.5;
+    }
+    90% {
+      opacity: 0.5;
+    }
+    100% {
+      transform: translateY(100vh);
+      opacity: 0;
+    }
+  }
+
+  @keyframes pulse-hud {
+    0% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.5);
+      opacity: 0.5;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes draw-bbox {
+    0% {
+      clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+      opacity: 0;
+    }
+    100% {
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+      opacity: 1;
+    }
+  }
+
+  @keyframes strobe-trail {
+    0% {
+      transform: scale(1);
+      opacity: 0.8;
+    }
+    100% {
+      transform: scale(1.2);
+      opacity: 0;
+    }
+  }
+}
+
+:root {
+  --color-bg-app: #f8fafc;
+  --color-bg-surface: #ffffff;
+  --color-bg-elevated: #ffffff;
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748b;
+  --color-border-default: #e2e8f0;
+  --color-border-strong: #cbd5e1;
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-primary-active: #1e40af;
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+  --color-info: #0891b2;
+  --color-focus-ring: #93c5fd;
+  --color-overlay: rgba(15, 23, 42, 0.45);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg-app: #121212;
+    --color-bg-surface: #171a21;
+    --color-bg-elevated: #1e1e1e;
+    --color-text-primary: #e5e7eb;
+    --color-text-secondary: #c7cdd6;
+    --color-text-muted: #9aa4b2;
+    --color-border-default: #2a2f3a;
+    --color-border-strong: #3a4150;
+    --color-primary: #60a5fa;
+    --color-primary-hover: #3b82f6;
+    --color-primary-active: #2563eb;
+    --color-success: #4ade80;
+    --color-warning: #fbbf24;
+    --color-danger: #f87171;
+    --color-info: #22d3ee;
+    --color-focus-ring: #60a5fa;
+    --color-overlay: rgba(0, 0, 0, 0.55);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--color-hud-bg);
+  color: var(--color-hud-text);
+  font-family: "Inter", sans-serif;
+}
+
+.hazard-stripes {
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    var(--color-hud-hazard) 10px,
+    var(--color-hud-hazard) 20px
+  );
+}
+
+.tactical-ridge-texture {
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.7) 0px,
+    rgba(0, 0, 0, 0.7) 1px,
+    transparent 1px,
+    transparent 3px,
+    rgba(255, 255, 255, 0.1) 3px,
+    rgba(255, 255, 255, 0.1) 4px,
+    transparent 4px,
+    transparent 6px
+  );
+}
+
+.leaflet-control-container {
+  display: none !important;
+}
+
+.smooth-tiles {
+  image-rendering: auto !important;
+}

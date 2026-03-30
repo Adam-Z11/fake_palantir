@@ -1,0 +1,35 @@
+{
+  "pt_names": {
+    "0": "plane",
+    "1": "ship",
+    "2": "storage tank",
+    "3": "baseball diamond",
+    "4": "tennis court",
+    "5": "basketball court",
+    "6": "ground track field",
+    "7": "harbor",
+    "8": "bridge",
+    "9": "large vehicle",
+    "10": "small vehicle",
+    "11": "helicopter",
+    "12": "roundabout",
+    "13": "soccer ball field",
+    "14": "swimming pool"
+  },
+  "onnx_metadata": {
+    "description": "Ultralytics YOLO11n-obb model trained on runs/DOTAv1-ms.yaml",
+    "author": "Ultralytics",
+    "date": "2026-03-30T07:53:50.894547",
+    "version": "8.4.31",
+    "license": "AGPL-3.0 License (https://ultralytics.com/license)",
+    "docs": "https://docs.ultralytics.com",
+    "stride": "32",
+    "task": "obb",
+    "batch": "1",
+    "imgsz": "[640, 640]",
+    "names": "{0: 'plane', 1: 'ship', 2: 'storage tank', 3: 'baseball diamond', 4: 'tennis court', 5: 'basketball court', 6: 'ground track field', 7: 'harbor', 8: 'bridge', 9: 'large vehicle', 10: 'small vehicle', 11: 'helicopter', 12: 'roundabout', 13: 'soccer ball field', 14: 'swimming pool'}",
+    "args": "{'batch': 1, 'fraction': 1.0, 'half': False, 'int8': False, 'dynamic': False, 'simplify': True, 'nms': False}",
+    "channels": "3",
+    "end2end": "False"
+  }
+}
